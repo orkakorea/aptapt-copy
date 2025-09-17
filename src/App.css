@@ -1,0 +1,79 @@
+/* === (1) 전역 레이아웃 변수: 오버라이드 가능 구조 === */
+:root {
+  /* 기본 패널 공식(데스크톱 등) */
+  --panel-w-base: clamp(20rem, 22vw, 26rem);
+  /* 필요 시 JS나 다른 CSS에서 --panel-w-override로 덮어쓸 수 있음 */
+  --panel-w: var(--panel-w-override, var(--panel-w-base));
+
+  /* 상단 헤더 높이 (지금 4rem=64px) */
+  --header-h: 4rem;
+}
+
+/* === (2) 풀스크린 앱 레이아웃 권장 === */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Vite 템플릿의 중앙정렬/최대폭 제한 해제 */
+#root {
+  max-width: none;
+  text-align: initial;
+}
+
+/* ===== 기존 데모 스타일 유지 ===== */
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover { filter: drop-shadow(0 0 2em #646cffaa); }
+.logo.react:hover { filter: drop-shadow(0 0 2em #61dafbaa); }
+
+@keyframes logo-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo { animation: logo-spin infinite 20s linear; }
+}
+.card { padding: 2em; }
+.read-the-docs { color: #888; }
+
+/* =========================================================
+   태블릿 모드: PC 대비 모든 UI(rem 기반)를 65%로 축소
+   - 대상: 터치 기기 + 가로(landscape) + 태블릿 폭 이상
+   - 효과: Tailwind의 rem 단위(h-16, px-3 등)와 패널 rem 베이스가 모두 0.65배
+   ========================================================= */
+@media (any-pointer: coarse) and (orientation: landscape) and (min-width: 900px) {
+  html {
+    /* 기본 16px → 65% = 10.4px (rem 기반 모든 요소가 0.65배) */
+    font-size: 65%;
+  }
+  :root {
+    /* 패널도 조금 더 슬림하게: vw 비율을 낮추고, rem도 65%에 맞게 자연 축소됨 */
+    --panel-w-base: clamp(20rem, 18vw, 26rem);
+  }
+}
+
+/* 폭 기준 보정(일부 기기에서 any-pointer가 안 잡히는 경우) */
+@media (max-width: 1200px) and (orientation: landscape) {
+  html {
+    font-size: 65%;
+  }
+  :root {
+    --panel-w-base: clamp(20rem, 18vw, 26rem);
+  }
+}
+
+/* ===== (옵션) 수동 강제 토글용: 개발자도구에서 테스트하고 싶을 때 ===== */
+/* 콘솔에서: document.documentElement.classList.add('force-tablet') */
+:root.force-tablet {
+  /* rem 축소 */
+  font-size: 65%;
+  /* 패널 vw 비율도 슬림 */
+  --panel-w-base: clamp(20rem, 18vw, 26rem);
+}
+
